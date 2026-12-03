@@ -1,0 +1,20 @@
+data/
+public/
+public.next/
+.venv/
+logs/
+__pycache__/
+.DS_Store
+._*
+README.service.md
+# inventory working data (the scripts are tracked, what they fetched is not)
+inventory/pages/
+inventory/pages_s3/
+inventory/samples/
+inventory/samples_studio/
+inventory/cdxq/
+inventory/inventory.db
+inventory/*.log
+inventory/*.out
+inventory/*.err
+inventory/numpages.txt

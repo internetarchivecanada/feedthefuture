@@ -1,0 +1,81 @@
+/* FeedTheFuture.gov, Rebuilt: the notice band and footer added to every saved page, and the rebuild's own pages.
+   The first rule rolls back whatever the saved site's style sheets say inside our two blocks, so they look the same
+   on every page. Rules for them start with the block's id so they win over that roll-back. */
+#ftf-note,#ftf-note *,#ftf-foot,#ftf-foot *{all:revert;box-sizing:border-box}
+#ftf-note{display:block;margin:0;padding:0;background:#1c2530;color:#fff;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;letter-spacing:normal;text-transform:none;position:relative;z-index:99990}
+#ftf-note .ftf-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;max-width:1180px;margin:0 auto;padding:9px 16px}
+#ftf-note p{margin:0;color:#fff;font:inherit}
+#ftf-note strong{font-weight:700;color:#fff}
+#ftf-note .ftf-what{flex:1 1 440px}
+#ftf-note a{color:#fff;text-decoration:underline;font:inherit}
+#ftf-note a:hover{text-decoration-thickness:2px}
+#ftf-note a:focus-visible,#ftf-foot a:focus-visible{outline:2px solid #fff !important;outline-offset:2px !important;border-radius:2px}
+#ftf-note .ftf-links{display:flex;flex-wrap:wrap;gap:2px 18px}
+#ftf-note .ftf-links a{display:inline-block;font-weight:600;padding:4px 0;min-height:24px}
+#ftf-note .ftf-ia{display:inline-flex;flex:0 0 auto}
+#ftf-note img{display:block;width:34px;height:34px;border:0}
+#ftf-foot{display:block;margin:0;padding:20px 16px 26px;background:#1c2530;color:#e9ecf1;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;letter-spacing:normal;text-transform:none;position:relative;z-index:1;clear:both}
+#ftf-foot .ftf-in{max-width:1180px;margin:0 auto}
+#ftf-foot p{margin:0 0 6px;color:#e9ecf1;font:inherit;max-width:none}
+#ftf-foot a{color:#fff;text-decoration:underline;font:inherit}
+@media print{#ftf-note,#ftf-foot{display:none}}
+
+/* ---- the rebuild's own pages ---- */
+.ftf-skip{position:absolute;left:-9999px;top:0;background:#fff;color:#0b4f8a;padding:8px 14px;z-index:100001;font:16px system-ui,sans-serif}
+.ftf-skip:focus{left:8px;top:8px;outline:3px solid #0b4f8a}
+body.ftf-own{margin:0;background:#fff;color:#1b1f24;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.ftf-own .ftf-head{background:#1c2530;color:#fff}
+.ftf-own .ftf-head .ftf-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:1080px;margin:0 auto;padding:12px 16px}
+.ftf-own .ftf-head img{display:block}
+.ftf-own .ftf-head .ftf-ia{display:inline-flex}
+.ftf-own .ftf-site{margin:0;font-size:20px;font-weight:700;flex:1 1 auto}
+.ftf-own .ftf-head a{color:#fff}
+.ftf-own .ftf-site a{text-decoration:none}
+.ftf-own .ftf-site a:hover{text-decoration:underline}
+.ftf-own .ftf-head nav{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:15px}
+.ftf-own .ftf-head nav a{display:inline-block;padding:5px 0;min-height:24px}
+.ftf-own .ftf-head a:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:2px}
+.ftf-own main{max-width:1080px;margin:0 auto;padding:8px 16px 48px}
+.ftf-own h1{font-size:34px;line-height:1.2;margin:28px 0 10px}
+.ftf-own h2{font-size:23px;line-height:1.3;margin:36px 0 8px;padding-top:10px;border-top:1px solid #d3d8df}
+.ftf-own h3{font-size:18px;margin:24px 0 6px}
+.ftf-own p,.ftf-own li{max-width:78ch}
+.ftf-own .ftf-lede{font-size:19px;color:#1b1f24}
+.ftf-own main a{color:#0b4f8a}
+.ftf-own main a:visited{color:#5a3696}
+.ftf-own main a:focus-visible,.ftf-own button:focus-visible,.ftf-own input:focus-visible,.ftf-own select:focus-visible,.ftf-own .ftf-scroll:focus-visible{outline:3px solid #0b4f8a;outline-offset:2px}
+.ftf-own .ftf-count{font-size:15px;font-weight:400;color:#4a5361;margin-left:6px}
+.ftf-own .ftf-jump{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:16px;max-width:none}
+.ftf-own .ftf-jump a{display:inline-block;padding:3px 0;min-height:24px}
+.ftf-own ul.ftf-list{list-style:none;margin:0;padding:0}
+.ftf-own ul.ftf-list li{padding:7px 0;border-bottom:1px solid #e6e9ee;max-width:none}
+.ftf-own ul.ftf-big{font-size:20px;padding-left:22px}
+.ftf-own .ftf-date{color:#1b1f24;margin-left:8px;white-space:nowrap}
+.ftf-own .ftf-saved{color:#4a5361;font-size:14px;margin-left:8px;white-space:nowrap}
+.ftf-own .ftf-saved a{white-space:normal}
+.ftf-own .ftf-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
+.ftf-own .ftf-warn{color:#8a1f11;font-weight:600}
+.ftf-own .ftf-scroll{overflow-x:auto;max-width:100%}
+.ftf-own table.ftf-table{border-collapse:collapse;width:100%;font-size:15px}
+.ftf-own .ftf-table th,.ftf-own .ftf-table td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid #e6e9ee}
+.ftf-own .ftf-table th{border-bottom:2px solid #9aa3b2;white-space:nowrap}
+.ftf-own .ftf-table td:first-child{overflow-wrap:anywhere;min-width:220px}
+.ftf-own .ftf-table td:nth-child(3),.ftf-own .ftf-table td:nth-child(4),.ftf-own .ftf-table td:nth-child(5){white-space:nowrap}
+/* search */
+.ftf-own #ftf-search{margin:18px 0 6px;padding:16px;background:#f2f4f7;border:1px solid #d3d8df;border-radius:6px}
+.ftf-own .ftf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ftf-own .ftf-row + .ftf-row{margin-top:12px}
+.ftf-own #ftf-search label{font-weight:600}
+.ftf-own #ftf-search input[type=search]{flex:1 1 260px;font:inherit;padding:8px 10px;border:1px solid #5b6472;border-radius:4px;background:#fff;color:#1b1f24;min-height:44px}
+.ftf-own #ftf-search select{font:inherit;padding:6px 8px;border:1px solid #5b6472;border-radius:4px;background:#fff;color:#1b1f24;min-height:40px;max-width:100%}
+.ftf-own button{font:inherit;font-weight:600;padding:8px 18px;border:1px solid #0b4f8a;border-radius:4px;background:#0b4f8a;color:#fff;min-height:44px;cursor:pointer}
+.ftf-own button:hover{background:#083b68}
+.ftf-own #ftf-active a{display:inline-block;margin:0 10px 6px 0;padding:3px 0;min-height:24px}
+.ftf-own #ftf-status{font-weight:600;min-height:1.6em}
+.ftf-own ol.ftf-results{list-style:none;margin:0;padding:0}
+.ftf-own ol.ftf-results li{padding:14px 0;border-bottom:1px solid #e6e9ee;max-width:none}
+.ftf-own ol.ftf-results h2{font-size:19px;margin:0 0 2px;padding:0;border:0}
+.ftf-own ol.ftf-results p{margin:2px 0}
+.ftf-own ol.ftf-results .ftf-meta{color:#4a5361;font-size:14px}
+.ftf-own mark{background:#ffe9a8;color:inherit;padding:0 1px}
+@media (max-width:600px){.ftf-own h1{font-size:28px}.ftf-own .ftf-saved{display:block;margin-left:0;white-space:normal}}
