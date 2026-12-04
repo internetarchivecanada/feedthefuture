@@ -272,6 +272,8 @@ def about(b, counts, n_other, n_listing, n_docs, n_old, miss):
     ts = sorted(r["ts"] for r in pgs)
     dates = sorted(m["date"] for m in b.meta.values() if m.get("date"))
     older = sum(1 for k, r in held.items() if r["g"] == "page" and not (b.caps.get(k) or {}).get("sm") and r["ts"][:8] < "20241103" and not b.meta[k]["listing"])
+    older_early = sum(1 for k, r in held.items() if r["g"] == "page" and not (b.caps.get(k) or {}).get("sm") and r["ts"][:8] < "20241103"
+                      and not b.meta[k]["listing"] and "2019" <= r["ts"][:4] <= "2022")
     fixed = [r for r in held.values() if "newer captures not usable" in r.get("note", "") and r["path"].lower().endswith(".pdf")]
     fixed_li = "".join('<li><a href="%s">%s</a>: the copy used was saved %s</li>' % (e(link(b, r), True), e(os.path.basename(r["path"])), day(r["ts"])) for r in fixed)
     today = time.strftime("%B %-d, %Y", b.now)
@@ -320,14 +322,14 @@ fact sheets, monitoring guidance, newsletters, and pages for partners.</p>
 <ul>
 <li><strong>Pages and files with no good copy.</strong> %(miss_posts)s pages that the site’s own page lists name, and %(miss_files)s files that saved pages use, have no good copy in the Wayback Machine.
 They are listed under <a href="%(base)snot-saved/">What is not saved</a>. Links to them go to the Wayback Machine.</li>
-<li><strong>Older pages.</strong> %(older)s of the pages here were not in the site’s own page lists of November 2024; most were last saved between 2019 and 2022. Their bands say so. We cannot tell from the saved copies whether the site had taken them down.</li>
+<li><strong>Older pages.</strong> %(older)s of the pages here were not in the site’s own page lists of November 2024; %(older_early)s of them were last saved between 2019 and 2022. Their bands say so. We cannot tell from the saved copies whether the site had taken them down.</li>
 <li><strong>Search and filters.</strong> The site’s search, and the filters on its Stories, Resources and Press pages, ran on its server. Here they lead to this rebuild’s own search.</li>
 <li><strong>Things that needed the live site.</strong> Share buttons and visitor-tracking scripts were removed. The newsletter sign-up and the contact form do not work.</li>
 <li><strong>Videos.</strong> The site’s videos were on YouTube, not on feedthefuture.gov. Links to them go to the Wayback Machine’s copy of the YouTube address, which may not play.</li>
 <li><strong>Links to other websites</strong> go to the Wayback Machine’s copy of that address from about the time the page was saved, not to the live web.</li>
 <li><strong>Earlier versions of the site.</strong> The pages of the 2010–2011 site and of the 2012–2018 site are not rebuilt; only their documents are. They can be read in the <a href="https://web.archive.org/web/2017*/feedthefuture.gov">Wayback Machine</a>.</li>
 <li><strong>A test copy of the site</strong> at staging.feedthefuture.gov was also saved by the Wayback Machine. It was not used.</li>
-<li><strong>Copies from April 2025.</strong> Forty inner pages were saved with their own content on April 14, 2025, during the nine days the site answered again. Each has an earlier copy, and the earlier copy is the one used.</li>
+<li><strong>Copies from April 2025.</strong> Forty addresses were saved with their own content on April 14, 2025, during the nine days the site answered again. Thirty-nine have an earlier copy, and the earlier copy is the one used. The fortieth is a cut-off filter address (<span class="ftf-url">/topic/policy/?sel_topic[]=poli</span>), which is not included.</li>
 </ul>
 %(fixed)s
 
@@ -349,7 +351,7 @@ Search uses Pagefind. The whole rebuild is %(gb).1f GB. The numbers on this page
         press=n(counts["press"]), photos=n(counts["photo"]), videos=n(counts["video"]), other=n(n_other), listing=n(n_listing + len(lst)),
         files=n(len(files) - n_old), imgs=n(imgs), docs=n(n_docs), old=n(n_old),
         first_saved=day(ts[0]) if ts else "", last_saved=day(ts[-1]) if ts else "", first_date=nice_date(dates[0]) if dates else "", last_date=nice_date(dates[-1]) if dates else "",
-        y2025=n(sum(1 for t in ts if t.startswith("202501"))), miss_posts=n(miss["posts"]), miss_files=n(sum(miss["kinds"].values())), older=n(older),
+        y2025=n(sum(1 for t in ts if t.startswith("202501"))), miss_posts=n(miss["posts"]), miss_files=n(sum(miss["kinds"].values())), older=n(older), older_early=n(older_early),
         fixed=("<h2 id=\"cut\">PDFs that had been cut short</h2><p>Some saved copies of large PDFs end at exactly 1,048,576 bytes, cut off part-way. "
                "Where the newest copy of a PDF was cut like that, an earlier, complete copy was used instead:</p><ul>%s</ul>" % fixed_li) if fixed else "",
         gb=total / 1e9, today=today, claude=e(CLAUDE), a11y=a11y)
