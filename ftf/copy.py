@@ -19,7 +19,7 @@ from urllib.parse import urljoin, urlsplit
 import requests
 from bs4 import BeautifulSoup
 
-from .common import (DATA, END, MAIN, RAW, ROOT, SCRIPT_HOSTS, STYLE_HOSTS, UA, UP, UP_HOST, WP_FROM, Versions, canon, ext_key,
+from .common import (DATA, END, RAW, ROOT, SCRIPT_HOSTS, STYLE_HOSTS, UA, UP_HOST, WP_FROM, Versions, canon, ext_key,
                      host, key, load_captures, local_path, own, raw_path, read_manifest)
 
 WORKERS = int(os.environ.get("FTF_WORKERS", "5"))
@@ -99,7 +99,7 @@ class Job:
         for attempt in range(6):
             try:
                 r = self.session().get(RAW.format(ts=ts, url=url), timeout=(20, 300))
-            except requests.RequestException as e:
+            except requests.RequestException:
                 r = None
                 time.sleep(10 + 10 * attempt)
                 continue
@@ -124,7 +124,7 @@ class Job:
     def cached_pdf(self, srckey, ts):
         if not PDF_CACHE:
             return None
-        h = hashlib.sha1(srckey.encode()).hexdigest()
+        h = hashlib.sha1(srckey.encode(), usedforsecurity=False).hexdigest()
         p = os.path.join(PDF_CACHE, h[:2], "%s-%s.pdf" % (h, ts))
         if os.path.exists(p):
             return open(p, "rb").read()
@@ -141,7 +141,7 @@ class Job:
             out.write(data)
         os.replace(f + ".tmp", f)
         rec = dict(k=k, url=url, ts=ts, mime=mime, raw=rp, path=local_path(url, mime), bytes=len(data),
-                   sha1=hashlib.sha1(data).hexdigest(), g=group)
+                   sha1=hashlib.sha1(data, usedforsecurity=False).hexdigest(), g=group)
         if note:
             rec["note"] = note
         with self.lock:
@@ -291,7 +291,7 @@ class Job:
             return []
         try:
             return [(a, b, c, d, rec["url"]) for a, b, c, d in self.discover(rec)]
-        except Exception as e:                       # one odd page must not stop the run
+        except Exception:                       # one odd page must not stop the run
             with self.lock:
                 self.stats["could not read for links"] += 1
             return []

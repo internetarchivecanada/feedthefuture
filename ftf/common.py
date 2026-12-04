@@ -120,7 +120,7 @@ class Versions:
 
 
 def raw_path(k, ext=""):
-    h = hashlib.sha1(k.encode("utf-8")).hexdigest()
+    h = hashlib.sha1(k.encode("utf-8"), usedforsecurity=False).hexdigest()
     return os.path.join("raw", h[:2], h + ext)
 
 
@@ -147,7 +147,7 @@ def local_path(url, mime=""):
         m = re.match(r"^pg=(\d+)$", sp.query)
         if page and m:
             return (path.rstrip("/") + "/pg-" + m.group(1) + "/index.html").lstrip("/")
-        hq = hashlib.sha1(sp.query.encode()).hexdigest()[:8]
+        hq = hashlib.sha1(sp.query.encode(), usedforsecurity=False).hexdigest()[:8]
         root, ext = os.path.splitext(path)
         if page or not EXT_OK.match(ext):
             return (path.rstrip("/") + "/q-" + hq + "/index.html").lstrip("/")

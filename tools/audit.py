@@ -8,7 +8,7 @@ Checks every page for
   - pages without a title, a main landmark, a lang attribute or exactly one h1 (counted per page)
 Prints counts and the first examples of each problem.
 """
-import collections, os, re, sys
+import collections, os, re
 from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 

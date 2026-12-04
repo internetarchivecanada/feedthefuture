@@ -53,8 +53,8 @@ def fetch(ts, url, tries=8):
         return [ts, url, "", "fail", "0", "", ""]
     m = re.search(r"/web/(\d{14})", final)
     got = m.group(1) if m else ""
-    sha = hashlib.sha1(body).hexdigest()
-    name = "%s-%s.bin" % (got or ts, hashlib.sha1(url.encode()).hexdigest()[:10])
+    sha = hashlib.sha1(body, usedforsecurity=False).hexdigest()
+    name = "%s-%s.bin" % (got or ts, hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest()[:10])
     open(os.path.join(S, name), "wb").write(body)
     row = [ts, url, got, str(status), str(len(body)), sha, name]
     with open(LOG, "a") as f:

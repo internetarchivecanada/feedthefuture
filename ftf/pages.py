@@ -5,7 +5,7 @@ import collections, html, json, os, re, shutil, time
 from urllib.parse import quote
 
 from . import rebuilt_strip
-from .common import BASE, DATA, MAIN, ROOT, SERVICE, UP, WB, canon
+from .common import BASE, DATA, ROOT, SERVICE, WB, canon
 
 TITLE = "FeedTheFuture.gov, Rebuilt"
 DESC = ("The website of Feed the Future, the U.S. Government’s global hunger and food security initiative, "
@@ -324,6 +324,7 @@ fact sheets, monitoring guidance, newsletters, and pages for partners.</p>
 They are listed under <a href="%(base)snot-saved/">What is not saved</a>. Links to them go to the Wayback Machine.</li>
 <li><strong>Older pages.</strong> %(older)s of the pages here were not in the site’s own page lists of November 2024; %(older_early)s of them were last saved between 2019 and 2022. Their bands say so. We cannot tell from the saved copies whether the site had taken them down.</li>
 <li><strong>Search and filters.</strong> The site’s search, and the filters on its Stories, Resources and Press pages, ran on its server. Here they lead to this rebuild’s own search.</li>
+<li><strong>Look and behavior.</strong> Where the Wayback Machine has no good copy of a style sheet or script a page used, that file is left out, and the page can look or behave a little differently from the original. Where it saved the same file only under another version number, the copy nearest in time to the page is used. Scripts from other websites (maps, sign-up forms, social media widgets) are left out.</li>
 <li><strong>Things that needed the live site.</strong> Share buttons and visitor-tracking scripts were removed. The newsletter sign-up and the contact form do not work.</li>
 <li><strong>Videos.</strong> The site’s videos were on YouTube, not on feedthefuture.gov. Links to them go to the Wayback Machine’s copy of the YouTube address, which may not play.</li>
 <li><strong>Links to other websites</strong> go to the Wayback Machine’s copy of that address from about the time the page was saved, not to the live web.</li>

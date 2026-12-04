@@ -53,9 +53,9 @@ def one(row, out):
         note.append("exactly 1 MiB")
     if body and not head:
         note.append("not a PDF: " + re.sub(r"\s+", " ", body[:50].decode("latin-1")))
-    sha = hashlib.sha1(body).hexdigest() if body else ""
+    sha = hashlib.sha1(body, usedforsecurity=False).hexdigest() if body else ""
     if body:
-        name = hashlib.sha1(key.encode()).hexdigest()
+        name = hashlib.sha1(key.encode(), usedforsecurity=False).hexdigest()
         d = os.path.join(FILES, name[:2])
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "%s-%s.pdf" % (name, ts)), "wb") as f:

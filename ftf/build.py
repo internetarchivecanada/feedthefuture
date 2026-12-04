@@ -8,13 +8,13 @@ Machine), with the shared "USAID, Rebuilt" bar, a notice saying which capture it
 scripts and share buttons are taken out. Pages the rebuild adds (About, search, the complete lists, documents,
 what is not saved, 404, sitemap.xml) are made in ftf/pages.py.
 """
-import collections, html, html.entities, json, os, re, shutil, subprocess, sys, time
+import collections, html, html.entities, os, re, shutil, subprocess, sys, time
 from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
 from . import pages, rebuilt_strip
-from .common import (BASE, DATA, MAIN, PUBLIC, SCRIPT_HOSTS, SERVICE, SITE_HOSTS, SITEMAP_DAY, STYLE_HOSTS, UP, UP_HOST, WB,
+from .common import (BASE, DATA, PUBLIC, SCRIPT_HOSTS, SERVICE, SITE_HOSTS, SITEMAP_DAY, STYLE_HOSTS, UP_HOST, WB,
                      Versions, canon, ext_key, host, key, load_captures, own, read_manifest)
 
 DROP_SCRIPTS = re.compile(r"googletagmanager|google-analytics|gtag\(|GoogleAnalyticsObject|dap\.digitalgov|Universal-Federated-Analytics|siteimproveanalytics|go-mpulse|BOOMR", re.I)
@@ -259,6 +259,15 @@ class Build:
                 l["href"] = pages.LIVE + self.href(rec)
         for ul in soup.select("ul.social-share"):
             ul.decompose()                              # share buttons need the live site and the live networks
+        for tag in list(soup.find_all(["link", "script"])):
+            u = tag.get("src") if tag.name == "script" else (tag.get("href") if "stylesheet" in " ".join(tag.get("rel") or []).lower() else None)
+            if u and own(urljoin(base, u.strip())):
+                full = urljoin(base, u.strip())
+                k2 = canon(key(full))
+                r2 = self.held.get(k2) or (self.held.get(self.versions.nearest(k2, ts)) if k2 not in self.caps else None)
+                if r2 is None:
+                    tag.decompose()                     # no saved copy of this style sheet or script: a link to a Wayback replay page would not load either
+                    self.stats["style sheets and scripts with no saved copy, left out"] += 1
         for tag in soup.find_all(True):
             what = "img" if tag.name in ("img", "source", "image") else ("frame" if tag.name in ("iframe", "frame", "embed", "object") else "link")
             for a in ATTRS:
